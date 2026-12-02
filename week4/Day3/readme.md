@@ -1,2 +1,2 @@
-multhreadin
+multhreading
 Functional programming
