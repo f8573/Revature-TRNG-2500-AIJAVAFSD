@@ -259,3 +259,92 @@ ps.setString(2, "David");
 ps.addBatch();
 
 int[] results = ps.executeBatch();
+
+
+5 Basic Interview Questions on SQL Injection
+1. What is SQL Injection?
+   - SQL Injection is a security vulnerability in which an attacker inserts malicious SQL statements into application input fields to manipulate the database.
+   - It can be used to access unauthorized data, modify records, or delete database information.
+2. How does SQL Injection happen?
+   - SQL Injection occurs when an application directly concatenates user input into an SQL query without proper validation or parameterization.
+   - Example:
+   String query = "SELECT * FROM users WHERE email = '" + email + "'";
+3. What is the role of PreparedStatement in preventing SQL Injection?
+   - PreparedStatement uses parameterized queries to separate SQL instructions from user-provided data.
+   - Example:
+   String query = "SELECT * FROM users WHERE email = ?";
+   PreparedStatement ps = connection.prepareStatement(query);
+   ps.setString(1, email);
+4. What is the difference between Statement and PreparedStatement?
+   
+   | Statement | PreparedStatement |
+   |---|---|
+   | Executes regular SQL queries. | Executes parameterized SQL queries. |
+   | Often uses string concatenation for dynamic input. | Uses placeholders (?) for input values. |
+   | More vulnerable to SQL Injection when input is concatenated. | Helps prevent SQL Injection. |
+5. How can developers prevent SQL Injection attacks?
+   - Use PreparedStatement instead of string concatenation.
+   - Validate user inputs.
+   - Apply proper database permissions.
+   - Avoid exposing database error details to users.
+   - Use parameterized queries in database operations.
+  
+Most Common MapStruct Interview Questions (With Answers)
+1. What is MapStruct in Java?
+- MapStruct is a Java annotation-based code generation library used to map data between different Java objects.
+- It is commonly used to convert Entity objects into DTOs and DTOs into Entity objects.
+- It generates mapping implementation code at compile time.
+2. Why do we use MapStruct?
+- Reduces boilerplate code.
+- Avoids writing repetitive getter and setter methods.
+- Improves code readability and maintainability.
+- Generates type-safe mapping code at compile time.
+- Makes object conversion easier in layered applications.
+3. What is the purpose of the @Mapper annotation in MapStruct?
+- @Mapper is used to mark an interface as a MapStruct mapper.
+- MapStruct generates an implementation class for that interface during compilation.
+- The generated class contains the actual mapping logic.
+Example:
+@Mapper
+public interface UserMapper {
+
+    UserDTO toDTO(User user);
+
+    User toEntity(UserDTO dto);
+}
+
+
+4. What is the purpose of the @Mapping annotation in MapStruct?
+- @Mapping is used to customize the mapping between source and target object properties.
+- It is useful when source and target field names are different.
+Example:
+@Mapper
+public interface UserMapper {
+
+    @Mapping(source = "firstName", target = "name")
+    UserDTO toDTO(User user);
+}
+
+
+Here:
+- firstName is the source property.
+- name is the target property.
+5. How do you use MapStruct in a Java application?
+- First, add the MapStruct dependency and annotation processor.
+- Create source and target classes.
+- Create a mapper interface using @Mapper.
+- MapStruct generates the implementation during compilation.
+- Use the generated mapper in your application.
+Example:
+@Mapper
+public interface UserMapper {
+
+    UserMapper INSTANCE =
+        Mappers.getMapper(UserMapper.class);
+
+    UserDTO toDTO(User user);
+}
+
+
+Usage:
+UserDTO dto = UserMapper.INSTANCE.toDTO(user);
