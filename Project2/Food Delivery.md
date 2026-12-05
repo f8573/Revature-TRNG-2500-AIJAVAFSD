@@ -2,28 +2,33 @@
 
 ## Project Overview
 
-You will build a React single-page application for a Food Delivery
-System that consumes data from a REST API.
+You will build an Angular single-page application for a Food Delivery
+System that consumes data from a public REST API.
 
-The theme of your application is Food Delivery. The application is built
-around two entities:
+The theme of your application is Food Delivery. Examples of what the
+application can include:
 
 - Restaurants
+- Menus
 - Dishes
+- Cuisines
+- Categories
+- Cart
+- Orders
+- Order tracking
 
-Your application should consume a mock REST API (json-server) that
-exposes these two entities.
+Your application's theme should be built around a publicly available food API.
 
 Users should be able to browse, search, filter, and view restaurants and
-dishes retrieved from the REST API through a responsive and
+dishes retrieved from the external API through a responsive and
 easy-to-use interface.
 
 The application must also include a simple authentication system that
-allows users to log in and log out. Authentication and the cart may be
-simulated using browser storage or application state and do not require
-a backend server.
+allows users to log in and log out. Authentication may be simulated
+using browser storage or application state and does not require a
+backend server.
 
-Your application should demonstrate modern React development practices
+Your application should demonstrate modern Angular development practices
 while providing a polished user experience.
 
 This project will be completed in small groups (3-4 developers). Team 
@@ -42,36 +47,35 @@ Before getting started on the project, let your trainer know your project theme.
 
 ### Required Technologies
 
-- React
-- Create React App (to create, serve, build, and test the application)
+- Angular
+- Angular CLI (to generate, serve, build, and test the application)
 - TypeScript
 - HTML5
 - CSS3 (or SCSS)
-- React Router
-- Fetch API (or Axios)
-- React Hook Form (or controlled form components)
-- json-server (mock REST API)
-- Jest + React Testing Library
+- Angular Router
+- Angular HttpClient
+- Angular Forms (Reactive Forms)
+- RxJS
 - Node.js + npm
 - Git
 - GitHub
 
 ### Required Concepts
 
-- Functional Components
+- Standalone Components
 - Component Composition
-- Props and Callback Props (component communication)
-- State and Derived State (`useState`, `useMemo`)
-- Custom Hooks and Context API
-- Conditional Rendering and List Rendering (`&&`, ternary, `map()` with `key`)
-- JSX Expressions and Event Handling
-- Formatting Utilities (currency, date, text)
+- Inputs and Outputs (component communication)
+- Signals and Computed State
+- Services and Dependency Injection
+- Built-in Template Control Flow (`@if`, `@for`, `@switch`)
+- Data Binding and Event Binding
+- Pipes
 - Client-side Routing
-- Protected Routes
+- Route Guards
 - Forms
 - Form Validation
-- REST API Consumption
-- Asynchronous Programming (Promises, `async`/`await`, `useEffect`)
+- API Consumption
+- Asynchronous Programming (Observables)
 - Local Storage or Session Storage
 - Responsive Design
 
@@ -80,92 +84,90 @@ Before getting started on the project, let your trainer know your project theme.
 ### Components
 
 Responsibilities include:
-- Creating reusable functional UI components
-- Displaying restaurants, dishes, and cart data
+- Creating reusable, standalone UI elements
+- Displaying restaurants, dishes, cart, and order data
 - Managing user interaction
-- Communicating with parent and child components through props and callback props
+- Communicating with parent and child components through inputs and outputs
 - Keeping components modular and maintainable
 
 ### Services
 
 Responsibilities include:
-- Making REST API requests with Fetch (or Axios)
-- Managing communication with the REST API
+- Making API requests with HttpClient
+- Managing communication with external food APIs
 - Organizing reusable API logic
 - Handling and translating request errors
-- Being shared across components through custom hooks or context
+- Being provided through Angular dependency injection
 
 ### Routing
 
 Responsibilities include:
 - Managing navigation between pages
-- Protecting authenticated routes (such as cart and checkout) with protected routes
+- Protecting authenticated routes (such as checkout and orders) with route guards
 - Supporting login and logout navigation
 - Handling unknown routes (e.g., a "not found" page)
 
 ### State Management
 
 Responsibilities include:
-- Managing authentication state in a shared context
+- Managing authentication state in a shared service
 - Managing API data (restaurants and dishes)
-- Managing cart state in browser storage
+- Managing cart and order state
 - Tracking loading and error states
-- Sharing data between components where appropriate, using Context API, `useState`, and/or `useReducer`
+- Sharing data between components where appropriate, using signals and/or RxJS
 
 ## Instructions
 
 1. **Set Up the Project**\
-   Create a React application using Create React App, initialize a Git
+   Create an Angular application using the Angular CLI, initialize a Git
    repository, and commit changes regularly throughout development.
 
 2. **Plan the Application**\
-   Work with your team to confirm the Food Delivery theme, set up the
-   json-server REST API with the Restaurant and Dish entities, and
-   divide project responsibilities.
+   Work with your team to confirm the Food Delivery theme, select an
+   external food REST API, and divide project responsibilities.
 
 3. **Create the User Interface**\
-   Build reusable functional components and multiple pages (such as
-   home, restaurants, restaurant menu, dish details, cart, and
-   checkout) connected through React Router.
+   Build reusable standalone components and multiple pages (such as
+   home, menu, dish details, cart, checkout, and orders) connected
+   through the Angular Router.
 
-4. **Consume the REST API**\
-   Use service modules and Fetch (or Axios) to retrieve, display,
-   search, and filter restaurants and dishes from the REST API while
-   handling loading and error states.
+4. **Consume an External API**\
+   Use Angular services and HttpClient to retrieve, display, search, and
+   filter restaurants and dishes from a public REST API while handling
+   loading and error states.
 
 5. **Implement Authentication**\
    Create a simple login/logout experience using browser storage or
-   application state, managed by an authentication context, and protect
-   appropriate routes (such as cart and checkout) with protected
-   routes.
+   application state, managed by an authentication service, and protect
+   appropriate routes (such as checkout and orders) with route guards.
 
 6. **Manage Application State**\
-   Use hooks, custom hooks, and the Context API (with `useReducer` where
+   Use services, dependency injection, and signals (with RxJS where
    appropriate) to organize state, manage the cart, and share data
    between components.
 
 7. **Validate User Input**\
-   Use React Hook Form (or controlled components) with built-in and/or
-   custom validation rules (such as login and checkout forms), and
-   display meaningful feedback for invalid data and application errors.
+   Use Angular Reactive Forms with built-in and/or custom validators
+   (such as login and checkout forms), and display meaningful feedback
+   for invalid data and application errors.
 
 8. **Test the Application**\
-   Write unit tests using Jest and React Testing Library to verify
-   components, services, protected routes, authentication, and API
+   Write unit tests using the Angular CLI's test tooling to verify
+   components, services, route guards, authentication, and API
    communication (using mocked HTTP responses), and verify navigation
    and user interactions.
 
 9. **Document the Project**\
    Create a README describing the application's purpose, technologies,
-   architecture, REST API, setup instructions, features, and
-   known limitations.
+   architecture, API, setup instructions, features, and known
+   limitations.
 
 ## User Stories
 
 ### Authentication
 
 - US-01: As a user, I want to log into the application so that I can
-  access my cart and checkout.
+  place orders and view my order history.
 - US-02: As a user, I want to log out so that my session ends
   securely.
 - US-03: As a user, I want my login state to persist while I continue
@@ -173,27 +175,26 @@ Responsibilities include:
 
 ### Navigation
 
-- US-04: As a user, I want to navigate between restaurants, menus, and
-  cart without refreshing the browser.
-- US-05: As a user, I want cart and checkout pages to require
+- US-04: As a user, I want to navigate between restaurants, menus, cart,
+  and orders without refreshing the browser.
+- US-05: As a user, I want checkout and order pages to require
   authentication before they can be viewed.
 
-### REST API
+### External API
 
 - US-06: As a user, I want to view restaurants and dishes retrieved
-  from the REST API.
-- US-07: As a user, I want the application to indicate when
-  restaurants and dishes are loading.
-- US-08: As a user, I want to receive meaningful feedback if the API
-  cannot be reached.
+  from an external API.
+- US-07: As a user, I want the application to indicate when the menu
+  is loading.
+- US-08: As a user, I want to receive meaningful feedback if the menu
+  cannot be loaded.
 
 ### Search and Filtering
 
-- US-09: As a user, I want to search for restaurants and dishes.
-- US-10: As a user, I want to filter restaurants by cuisine or rating
-  and dishes by category, price, or veg/non-veg.
+- US-09: As a user, I want to search for dishes and restaurants.
+- US-10: As a user, I want to filter dishes by category or cuisine.
 - US-11: As a user, I want to view detailed information about an
-  individual restaurant or dish.
+  individual dish.
 
 ### User Experience
 
@@ -208,27 +209,26 @@ Responsibilities include:
 
 ## Project Requirements Checklist
 
-- Project is built as a React application using Create React App, modern React
-  development practices, and a clean project structure.
-- Application uses reusable functional components, custom hooks, the
-  Context API, and client-side routing to organize functionality.
-- Application integrates with the json-server REST API (Restaurant and
-  Dish entities) through Fetch (or Axios) and appropriately handles
-  loading, success, and error states.
+- Project is built as an Angular application using the Angular CLI,
+  modern Angular development practices, and a clean project structure.
+- Application uses reusable standalone components, services with
+  dependency injection, signals, and client-side routing to organize
+  functionality.
+- Application integrates with at least one external food REST API
+  through HttpClient and appropriately handles loading, success, and
+  error states.
 - Application implements a functional login/logout experience with
-  protected routes and persistent authentication state.
+  route guards and persistent authentication state.
 - Application provides intuitive navigation, responsive layouts, and a
   polished user experience.
-- Application uses React Hook Form (or controlled components) to
-  validate user input and provides clear feedback for invalid input and
-  application errors.
+- Application uses Reactive Forms to validate user input and provides
+  clear feedback for invalid input and application errors.
 - Application demonstrates clean, maintainable, and well-documented
-  code following TypeScript and React best practices.
-- Application includes unit tests for key components, hooks, services,
-  and protected routes, along with validation of key application
-  functionality.
+  code following TypeScript and Angular best practices.
+- Application includes unit tests for key components, services, and
+  guards, along with validation of key application functionality.
 - Project includes a complete README with setup instructions,
-  application architecture, REST API documentation, and execution steps.
+  application architecture, API documentation, and execution steps.
 - Project is maintained in a shared Git repository with meaningful
   commit history demonstrating consistent contributions from all team
   members.
