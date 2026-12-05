@@ -27,8 +27,9 @@ Your application should demonstrate modern React development practices
 while providing a polished user experience.
 
 **AI Assistant usage is a mandatory project requirement.** Every
-participant must use an AI assistant to generate React components and
-state management, and must apply the generated code in the project. All
+participant must use an AI assistant to generate React components, state
+management, and API integration, and must apply the generated code in
+the project. All
 AI-generated code must be reviewed, understood, tested, and refined by
 the team before it is committed.
 
@@ -67,9 +68,10 @@ Before getting started on the project, let your trainer know your project theme.
 
 - Functional Components
 - Component Composition
-- Props 
-- State 
+- Props and Callback Props (component communication)
+- State and Derived State (`useState`, `useMemo`)
 - Custom Hooks and Context API
+- Conditional Rendering and List Rendering (`&&`, ternary, `map()` with `key`)
 - JSX Expressions and Event Handling
 - Formatting Utilities (currency, date, text)
 - Client-side Routing
@@ -77,24 +79,33 @@ Before getting started on the project, let your trainer know your project theme.
 - Forms
 - Form Validation
 - REST API Consumption
+- Asynchronous Programming (Promises, `async`/`await`, `useEffect`)
 - Local Storage or Session Storage
 - Responsive Design
 - AI-Assisted React Component Generation
 - AI-Assisted State Management
+- AI-Assisted API Integration
 
 ### AI Assistant Usage Requirements (Mandatory)
 
 Every participant must:
 - Use an AI assistant to generate the React components for the feature
-  they own (e.g., `DishCard`,`LoginForm`)
+  they own (e.g., `RestaurantCard`, `DishCard`, `SearchBar`,
+  `FilterPanel`, `CartItem`, `LoginForm`)
 - Use an AI assistant to generate the state management for the feature
   they own (e.g., `AuthContext`, `CartContext` with `useReducer`,
   custom hooks such as `useRestaurants`, `useDishes`, `useCart`)
-- Apply the AI-generated components and state in the project, so they
-  are integrated, working, and used in the running application
+- Use an AI assistant to generate the API integration for the feature
+  they own (e.g., service functions for the Restaurant and Dish
+  endpoints, request and response types, error handling, and
+  data-fetching hooks such as `useRestaurants` and `useDishes`)
+- Apply the AI-generated components, state, and API integration in the
+  project, so they are integrated, working, and used in the running
+  application
 - Review, understand, and refine all AI-generated code, and be able to
   explain it during evaluation
-- Write unit tests for the AI-generated components and state
+- Write unit tests for the AI-generated components, state, and API
+  integration (using mocked HTTP responses)
 - Record each AI usage in an `AI_USAGE.md` file (participant, AI tool,
   prompt, what was generated, changes made, file path)
 
@@ -113,6 +124,7 @@ Responsibilities include:
 ### Services
 
 Responsibilities include:
+- Generating API service functions, types, and error handling with an AI assistant (mandatory)
 - Making REST API requests with Fetch (or Axios)
 - Managing communication with the REST API
 - Organizing reusable API logic
@@ -155,9 +167,11 @@ Responsibilities include:
    them, and apply them in the project through React Router.
 
 4. **Consume the REST API**\
-   Use service modules and Fetch (or Axios) to retrieve, display,
-   search, and filter restaurants and dishes from the REST API while
-   handling loading and error states.
+   Each participant must use an AI assistant to generate service
+   modules and data-fetching hooks with Fetch (or Axios) to retrieve,
+   display, search, and filter restaurants and dishes from the REST API
+   while handling loading and error states. Review the generated
+   integration and apply it in the project.
 
 5. **Implement Authentication**\
    Create a simple login/logout experience using browser storage or
@@ -179,9 +193,10 @@ Responsibilities include:
 
 8. **Test the Application**\
    Write unit tests using Jest and React Testing Library to verify
-   components (including AI-generated components and state), services,
-   protected routes, authentication, and API communication (using
-   mocked HTTP responses), and verify navigation and user interactions.
+   components (including AI-generated components, state, and API
+   integration), services, protected routes, authentication, and API
+   communication (using mocked HTTP responses), and verify navigation
+   and user interactions.
 
 9. **Document the Project**\
    Create a README describing the application's purpose, technologies,
@@ -261,6 +276,9 @@ Responsibilities include:
   for their feature and applies them in the project.
 - Every participant uses an AI assistant to generate state management
   (context, reducers, custom hooks) and applies it in the project.
+- Every participant uses an AI assistant to generate API integration
+  (service functions, types, error handling, data-fetching hooks) and
+  applies it in the project.
 - All AI-generated code is reviewed, tested, and recorded in
   `AI_USAGE.md`.
 - Project is maintained in a shared Git repository with meaningful
