@@ -86,8 +86,7 @@ Before getting started on the project, let your trainer know your project theme.
 
 Every participant must:
 - Use an AI assistant to generate the React components for the feature
-  they own (e.g., `RestaurantCard`, `DishCard`, `SearchBar`,
-  `FilterPanel`, `CartItem`, `LoginForm`)
+  they own (e.g., `DishCard`,`LoginForm`)
 - Use an AI assistant to generate the state management for the feature
   they own (e.g., `AuthContext`, `CartContext` with `useReducer`,
   custom hooks such as `useRestaurants`, `useDishes`, `useCart`)
