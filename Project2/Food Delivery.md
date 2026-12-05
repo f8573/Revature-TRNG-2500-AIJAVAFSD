@@ -67,10 +67,9 @@ Before getting started on the project, let your trainer know your project theme.
 
 - Functional Components
 - Component Composition
-- Props and Callback Props (component communication)
-- State and Derived State (`useState`, `useMemo`)
+- Props 
+- State 
 - Custom Hooks and Context API
-- Conditional Rendering and List Rendering (`&&`, ternary, `map()` with `key`)
 - JSX Expressions and Event Handling
 - Formatting Utilities (currency, date, text)
 - Client-side Routing
@@ -78,7 +77,6 @@ Before getting started on the project, let your trainer know your project theme.
 - Forms
 - Form Validation
 - REST API Consumption
-- Asynchronous Programming (Promises, `async`/`await`, `useEffect`)
 - Local Storage or Session Storage
 - Responsive Design
 - AI-Assisted React Component Generation
