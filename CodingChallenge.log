@@ -1,0 +1,56 @@
+Coding Challenge Log
+Objective
+Build a consistent habit of solving coding challenges and track your progress throughout the training program. Maintaining this log will help you evaluate your problem-solving skills, identify areas for improvement, and prepare for upcoming coding assessments.
+Instructions
+- This is an ongoing activity throughout the training program, not a one-time assignment.
+- Create a log file in any one of the following formats:
+  - CSV file (.csv)
+  - Excel spreadsheet (.xlsx)
+  - Markdown or text document (.md / .txt)
+- Every time you successfully complete a coding challenge on HackerRank or an equivalent platform (such as LeetCode, Codewars, or Exercism), add a new entry to your log.
+- A challenge is considered completed only when your solution successfully passes the platform's test cases.
+- Each entry must contain the following details:
+Field	Description
+Challenge Name	Name of the coding problem
+Difficulty	Easy, Medium, or Hard (as specified by the platform)
+Date Completed	Date of successful completion (YYYY-MM-DD)
+Programming Language	Language used (Java, Python, etc.)
+Platform	HackerRank, LeetCode, Codewars, etc.
+
+Sample Coding Challenge Log
+Example 1 – CSV Format
+challenge_name,difficulty,date_completed,language,platform
+Solve Me First,Easy,2026-12-01,Java,HackerRank
+Simple Array Sum,Easy,2026-12-02,Java,HackerRank
+Birthday Cake Candles,Easy,2026-12-03,Java,LeetCode
+Climbing the Leaderboard,Medium,2026-12-04,Java,HackerRank
+
+
+Example 2 – Markdown Format
+# Coding Challenge Log
+
+| No. | Challenge Name | Difficulty | Date Completed | Language | Platform |
+|---|---|---|---|---|---|
+| 1 | Solve Me First | Easy | 2026-12-01 | Java | HackerRank |
+| 2 | Simple Array Sum | Easy | 2026-12-02 | Java | HackerRank |
+| 3 | Birthday Cake Candles | Easy | 2026-12-03 | Java | LeetCode |
+| 4 | Climbing the Leaderboard | Medium | 2026-12-04 | Java | HackerRank |
+
+
+Weekly Expectations
+- Minimum requirement: Complete at least 2 coding challenges every week.
+- Recommended target: Complete 5 coding challenges every week (one challenge per working day).
+- Practice consistently rather than completing all challenges at the end of the week.
+- Try to gradually progress from Easy to Medium and then Hard challenges as your problem-solving skills improve.
+Submission Guidelines
+1. Create your coding challenge log file.
+2. Maintain the file under your assigned branch in the designated repository directory.
+3. Update the log immediately after successfully completing each challenge.
+4. Ensure that your latest progress is pushed to your branch in the repository.
+5. Keep the log accessible and up to date, as the trainer may review it during the training program.
+Review Schedule
+Every Friday
+- The trainer will review the coding challenge logs every Friday.
+- Your weekly progress will be checked against the minimum expectation of 2 completed challenges.
+- Consistency, completion status, and gradual improvement in problem-solving skills will be considered.
+Important: The log should reflect your actual coding practice. Do not add challenges that you have only attempted or partially solved. Only successfully completed challenges should be recorded
