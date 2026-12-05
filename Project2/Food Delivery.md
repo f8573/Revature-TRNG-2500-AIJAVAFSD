@@ -75,31 +75,6 @@ Before getting started on the project, let your trainer know your project theme.
 - Local Storage or Session Storage
 - Responsive Design
 
-## REST API
-
-Base URL: `http://localhost:3001`
-
-### Entities
-
-- **Restaurant** – `id`, `name`, `cuisine`, `rating`, `deliveryTime`, `image`
-- **Dish** – `id`, `restaurantId`, `name`, `category`, `price`, `veg`, `description`, `image`
-
-### Endpoints
-
-| Entity | Method | Endpoint | Purpose |
-| --- | --- | --- | --- |
-| Restaurant | GET | `/restaurants` | List all restaurants |
-| Restaurant | GET | `/restaurants?q={text}` | Search restaurants |
-| Restaurant | GET | `/restaurants?cuisine={cuisine}&rating_gte={n}` | Filter restaurants |
-| Restaurant | GET | `/restaurants/{id}` | Restaurant details |
-| Restaurant | GET | `/restaurants/{id}/dishes` | Restaurant menu |
-| Dish | GET | `/dishes` | List all dishes |
-| Dish | GET | `/dishes?name_like={text}` | Search dishes |
-| Dish | GET | `/dishes?category={category}&veg=true&price_gte={min}&price_lte={max}` | Filter dishes |
-| Dish | GET | `/dishes?_sort=price&_order=asc` | Sort dishes |
-| Dish | GET | `/dishes/{id}` | Dish details |
-| Dish | GET | `/dishes/{id}?_expand=restaurant` | Dish details with its restaurant |
-
 ## Suggested Architecture
 
 ### Components
@@ -115,7 +90,7 @@ Responsibilities include:
 
 Responsibilities include:
 - Making REST API requests with Fetch (or Axios)
-- Managing communication with the restaurants and dishes endpoints
+- Managing communication with the REST API
 - Organizing reusable API logic
 - Handling and translating request errors
 - Being shared across components through custom hooks or context
@@ -182,7 +157,7 @@ Responsibilities include:
 
 9. **Document the Project**\
    Create a README describing the application's purpose, technologies,
-   architecture, REST API endpoints, setup instructions, features, and
+   architecture, REST API, setup instructions, features, and
    known limitations.
 
 ## User Stories
