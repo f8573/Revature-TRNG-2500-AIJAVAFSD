@@ -26,10 +26,11 @@ a backend server.
 Your application should demonstrate modern React development practices
 while providing a polished user experience.
 
-Participants will use an AI assistant to generate React components and
-to design and implement state management. All AI-generated code must be
-reviewed, understood, tested, and refined by the team before it is
-committed.
+**AI Assistant usage is a mandatory project requirement.** Every
+participant must use an AI assistant to generate React components and
+state management, and must apply the generated code in the project. All
+AI-generated code must be reviewed, understood, tested, and refined by
+the team before it is committed.
 
 This project will be completed in small groups (3-4 developers). Team 
 members should collaborate on the application's design, architecture, and
@@ -83,13 +84,30 @@ Before getting started on the project, let your trainer know your project theme.
 - AI-Assisted React Component Generation
 - AI-Assisted State Management
 
+### AI Assistant Usage Requirements (Mandatory)
+
+Every participant must:
+- Use an AI assistant to generate the React components for the feature
+  they own (e.g., `RestaurantCard`, `DishCard`, `SearchBar`,
+  `FilterPanel`, `CartItem`, `LoginForm`)
+- Use an AI assistant to generate the state management for the feature
+  they own (e.g., `AuthContext`, `CartContext` with `useReducer`,
+  custom hooks such as `useRestaurants`, `useDishes`, `useCart`)
+- Apply the AI-generated components and state in the project, so they
+  are integrated, working, and used in the running application
+- Review, understand, and refine all AI-generated code, and be able to
+  explain it during evaluation
+- Write unit tests for the AI-generated components and state
+- Record each AI usage in an `AI_USAGE.md` file (participant, AI tool,
+  prompt, what was generated, changes made, file path)
+
 ## Suggested Architecture
 
 ### Components
 
 Responsibilities include:
 - Creating reusable functional UI components
-- Generating components with an AI assistant and refining them to team standards
+- Generating components with an AI assistant (mandatory) and refining them to team standards
 - Displaying restaurants, dishes, and cart data
 - Managing user interaction
 - Communicating with parent and child components through props and callback props
@@ -115,7 +133,7 @@ Responsibilities include:
 ### State Management
 
 Responsibilities include:
-- Using an AI assistant to design and generate state logic (context, reducers, custom hooks)
+- Generating state logic (context, reducers, custom hooks) with an AI assistant (mandatory)
 - Managing authentication state in a shared context
 - Managing API data (restaurants and dishes)
 - Managing cart state in browser storage
@@ -134,10 +152,10 @@ Responsibilities include:
    divide project responsibilities.
 
 3. **Create the User Interface**\
-   Use an AI assistant to generate reusable functional components and
-   multiple pages (such as home, restaurants, restaurant menu, dish
-   details, cart, and checkout), then review and refine them, and
-   connect them through React Router.
+   Each participant must use an AI assistant to generate reusable
+   functional components and pages (such as home, restaurants,
+   restaurant menu, dish details, cart, and checkout), review and refine
+   them, and apply them in the project through React Router.
 
 4. **Consume the REST API**\
    Use service modules and Fetch (or Axios) to retrieve, display,
@@ -151,10 +169,11 @@ Responsibilities include:
    routes.
 
 6. **Manage Application State**\
-   Use an AI assistant to help design and generate state management
-   with hooks, custom hooks, and the Context API (with `useReducer`
-   where appropriate) to organize state, manage the cart, and share
-   data between components. Review and test the generated logic.
+   Each participant must use an AI assistant to generate state
+   management with hooks, custom hooks, and the Context API (with
+   `useReducer` where appropriate) to organize state, manage the cart,
+   and share data between components, and apply it in the project.
+   Review and test the generated logic.
 
 7. **Validate User Input**\
    Use React Hook Form (or controlled components) with built-in and/or
@@ -163,13 +182,13 @@ Responsibilities include:
 
 8. **Test the Application**\
    Write unit tests using Jest and React Testing Library to verify
-   components, services, protected routes, authentication, and API
-   communication (using mocked HTTP responses), and verify navigation
-   and user interactions.
+   components (including AI-generated components and state), services,
+   protected routes, authentication, and API communication (using
+   mocked HTTP responses), and verify navigation and user interactions.
 
 9. **Document the Project**\
    Create a README describing the application's purpose, technologies,
-   architecture, AI-assisted development approach, REST API,
+   architecture, AI assistant usage (with `AI_USAGE.md`), REST API,
    setup instructions, features, and known limitations.
 
 ## User Stories
@@ -220,8 +239,8 @@ Responsibilities include:
 
 ## Project Requirements Checklist
 
-- Project is built as a React application using Create React App, modern React
-  development practices, and a clean project structure.
+- Project is built as a React application using Create React App,
+  modern React development practices, and a clean project structure.
 - Application uses reusable functional components, custom hooks, the
   Context API, and client-side routing to organize functionality.
 - Application integrates with the json-server REST API (Restaurant and
@@ -241,9 +260,12 @@ Responsibilities include:
   functionality.
 - Project includes a complete README with setup instructions,
   application architecture, REST API documentation, and execution steps.
-- Project uses an AI assistant to generate React components and state
-  management, and all AI-generated code is reviewed, tested, and
-  documented by the team.
+- Every participant uses an AI assistant to generate React components
+  for their feature and applies them in the project.
+- Every participant uses an AI assistant to generate state management
+  (context, reducers, custom hooks) and applies it in the project.
+- All AI-generated code is reviewed, tested, and recorded in
+  `AI_USAGE.md`.
 - Project is maintained in a shared Git repository with meaningful
   commit history demonstrating consistent contributions from all team
   members.
