@@ -37,16 +37,16 @@ The following is an example of how to maintain your individual log:
   No.         Challenge     Difficulty   Date         Language    Platform
               Name                       Completed                
   ----------- ------------- ------------ ------------ ----------- ------------
-  1           Solve Me      Easy         2026-12-01   Java        HackerRank
+  1           Solve Me      Easy         2026-12-07   Java        HackerRank
               First                                               
 
-  2           Simple Array  Easy         2026-12-02   Java        HackerRank
+  2           Simple Array  Easy         2026-12-08   Java        HackerRank
               Sum                                                 
 
-  3           Birthday Cake Easy         2026-12-03   Java        LeetCode
+  3           Birthday Cake Easy         2026-12-09   Java        LeetCode
               Candles                                             
 
-  4           Climbing the  Medium       2026-12-04   Java        HackerRank
+  4           Climbing the  Medium       2026-12-10   Java        HackerRank
               Leaderboard                                         
   ----------------------------------------------------------------------------
 
