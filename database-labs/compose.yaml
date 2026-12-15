@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8.4.13
+    container_name: revature-mysql-lab
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.local}
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env.local}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.local}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_lab_data:/var/lib/mysql
+      - ../week4/Day4-JDBC/Solutions/docker-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  mongo:
+    image: mongo:9.0.8
+    container_name: revature-mongo-lab
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Set MONGO_ROOT_USERNAME in .env.local}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in .env.local}
+      MONGO_INITDB_DATABASE: shop
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo_lab_data:/data/db
+      - ../week4/Day5-Mongo-designpattern/mongo-init:/docker-entrypoint-initdb.d:ro
+      - ../week4/Day5-Mongo-designpattern/scripts:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval \"quit(db.adminCommand('ping').ok ? 0 : 1)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysql_lab_data:
+  mongo_lab_data:

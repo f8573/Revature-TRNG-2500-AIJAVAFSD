@@ -1,0 +1,17 @@
+Keyset boundary check — MySQL 8.4.13, testdb.Users
+
+Fixture IDs are 100000 through 199999. The requested query is:
+
+  SELECT id, email, firstname, lastname
+  FROM Users
+  ORDER BY id
+  LIMIT 20 OFFSET 80000;
+
+Actual first ID returned: 180000
+
+The suggested predicate `WHERE id > 180000` starts at ID 180001, so it skips
+the first row of the requested page. The equivalent keyset predicate is
+`WHERE id > 179999 ORDER BY id LIMIT 20`, which starts at ID 180000.
+
+The full EXPLAIN ANALYZE plans and measured page IDs are in `sql-plan-output.txt`
+and `timing-run.txt`.

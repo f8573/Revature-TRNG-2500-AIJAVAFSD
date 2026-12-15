@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Delivery Wireframe</title>
+  <link rel="stylesheet" href="food-delivery-wireframe.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="QuickBite home">QuickBite</a>
+    <nav aria-label="Main navigation"><a href="#restaurants">Restaurants</a><a href="#offers">Offers</a><a href="#help">Help</a></nav>
+    <button class="account-button" type="button">Sign in</button>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">GOOD FOOD, RIGHT ON TIME</p>
+        <h1 id="hero-title">Find your next favorite meal</h1>
+        <p>Browse local restaurants and order something delicious.</p>
+      </div>
+      <form class="search-form" action="#restaurants">
+        <label class="sr-only" for="location">Delivery location</label>
+        <input id="location" name="location" type="text" placeholder="Enter your delivery address">
+        <button type="submit">Find food</button>
+      </form>
+    </section>
+
+    <section class="content-layout" id="restaurants">
+      <aside class="filters" aria-labelledby="filter-title">
+        <h2 id="filter-title">Browse</h2>
+        <ul class="category-list">
+          <li><a class="active" href="#restaurants">All restaurants</a></li>
+          <li><a href="#restaurants">Pizza</a></li>
+          <li><a href="#restaurants">Indian</a></li>
+          <li><a href="#restaurants">Healthy</a></li>
+          <li><a href="#restaurants">Desserts</a></li>
+        </ul>
+        <h3>Delivery time</h3>
+        <label class="check-row"><input type="checkbox"> Under 30 minutes</label>
+        <label class="check-row"><input type="checkbox"> Free delivery</label>
+      </aside>
+
+      <div class="results">
+        <div class="section-heading">
+          <div><p class="eyebrow">NEAR YOU</p><h2>Popular restaurants</h2></div>
+          <label class="sort-control">Sort by
+            <select name="sort"><option>Recommended</option><option>Fastest delivery</option><option>Top rated</option></select>
+          </label>
+        </div>
+
+        <div class="restaurant-grid">
+          <article class="restaurant-card">
+            <div class="food-art food-art-one" aria-hidden="true"><span>FRESH</span></div>
+            <div class="card-body"><div class="card-title"><h3>Green Garden</h3><span class="rating">★ 4.8</span></div><p>Salads · Healthy · Bowls</p><div class="card-meta"><span>20–30 min</span><span>$1.99 delivery</span></div></div>
+          </article>
+          <article class="restaurant-card" id="offers">
+            <div class="food-art food-art-two" aria-hidden="true"><span>OVEN</span></div>
+            <div class="card-body"><div class="card-title"><h3>City Pizza Co.</h3><span class="rating">★ 4.6</span></div><p>Pizza · Italian · Pasta</p><div class="card-meta"><span>25–35 min</span><span>Free delivery</span></div></div>
+          </article>
+          <article class="restaurant-card">
+            <div class="food-art food-art-three" aria-hidden="true"><span>SPICE</span></div>
+            <div class="card-body"><div class="card-title"><h3>Spice Route</h3><span class="rating">★ 4.7</span></div><p>Indian · Curry · Biryani</p><div class="card-meta"><span>30–40 min</span><span>$2.49 delivery</span></div></div>
+          </article>
+          <article class="restaurant-card">
+            <div class="food-art food-art-four" aria-hidden="true"><span>SWEET</span></div>
+            <div class="card-body"><div class="card-title"><h3>Little Sugar</h3><span class="rating">★ 4.9</span></div><p>Bakery · Desserts · Coffee</p><div class="card-meta"><span>15–25 min</span><span>$0.99 delivery</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="help"><p>QuickBite · Local food, delivered.</p><a href="#home">Back to top</a></footer>
+</body>
+</html>

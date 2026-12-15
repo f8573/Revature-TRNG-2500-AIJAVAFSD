@@ -1,0 +1,383 @@
+
+A1 Electronics
+[
+  {
+    productId: 'P101',
+    name: 'Wireless Mouse'
+  },
+  {
+    productId: 'P102',
+    name: 'Mechanical Keyboard'
+  },
+  {
+    productId: 'P107',
+    name: 'USB-C Charger'
+  }
+]
+
+A2 Yoga Mat
+{
+  productId: 'P105',
+  name: 'Yoga Mat',
+  category: 'Sports',
+  brand: 'ZenFit',
+  price: 19.99,
+  stock: 200,
+  tags: [
+    'fitness'
+  ],
+  rating: 4.1
+}
+
+A3 Name and price
+[
+  {
+    name: 'Blender',
+    price: 34.5
+  },
+  {
+    name: 'Coffee Maker',
+    price: 49.99
+  },
+  {
+    name: 'Mechanical Keyboard',
+    price: 89.99
+  },
+  {
+    name: 'Running Shoes',
+    price: 120
+  },
+  {
+    name: 'USB-C Charger',
+    price: 15.99
+  },
+  {
+    name: 'Water Bottle',
+    price: 12.99
+  },
+  {
+    name: 'Wireless Mouse',
+    price: 25.99
+  },
+  {
+    name: 'Yoga Mat',
+    price: 19.99
+  }
+]
+
+A4 Price above 50
+[
+  {
+    productId: 'P102',
+    name: 'Mechanical Keyboard',
+    price: 89.99
+  },
+  {
+    productId: 'P104',
+    name: 'Running Shoes',
+    price: 120
+  }
+]
+
+A5 Stock below 50
+[
+  {
+    productId: 'P103',
+    name: 'Coffee Maker',
+    stock: 35
+  },
+  {
+    productId: 'P104',
+    name: 'Running Shoes',
+    stock: 0
+  },
+  {
+    productId: 'P106',
+    name: 'Blender',
+    stock: 20
+  }
+]
+
+A6 Kitchen under 40
+[
+  {
+    productId: 'P106',
+    name: 'Blender',
+    price: 34.5
+  }
+]
+
+B1 California orders
+[
+  {
+    orderId: 'O1002'
+  },
+  {
+    orderId: 'O1008'
+  }
+]
+
+B2 Delivered orders
+[
+  {
+    orderId: 'O1001'
+  },
+  {
+    orderId: 'O1004'
+  },
+  {
+    orderId: 'O1006'
+  },
+  {
+    orderId: 'O1009'
+  }
+]
+
+B3 PayPal orders
+[
+  {
+    orderId: 'O1002'
+  },
+  {
+    orderId: 'O1006'
+  },
+  {
+    orderId: 'O1008'
+  }
+]
+
+B4 Texas or Florida
+[
+  {
+    orderId: 'O1004',
+    shippingAddress: {
+      state: 'TX'
+    }
+  },
+  {
+    orderId: 'O1006',
+    shippingAddress: {
+      state: 'TX'
+    }
+  },
+  {
+    orderId: 'O1007',
+    shippingAddress: {
+      state: 'FL'
+    }
+  }
+]
+
+B5 Pending or over 100
+[
+  {
+    orderId: 'O1003',
+    total: 89.99,
+    status: 'Pending'
+  },
+  {
+    orderId: 'O1008',
+    total: 25.99,
+    status: 'Pending'
+  },
+  {
+    orderId: 'O1009',
+    total: 179.98,
+    status: 'Delivered'
+  }
+]
+
+B6 Quantity at least two
+6
+
+C1 Outdoor tag
+[
+  {
+    productId: 'P104',
+    name: 'Running Shoes'
+  },
+  {
+    productId: 'P108',
+    name: 'Water Bottle'
+  }
+]
+
+C2 Coffee and appliance tags
+[
+  {
+    productId: 'P103',
+    name: 'Coffee Maker'
+  }
+]
+
+C3 Most expensive
+[
+  {
+    productId: 'P104',
+    name: 'Running Shoes',
+    price: 120
+  }
+]
+
+C4 Distinct states
+[
+  'CA',
+  'CO',
+  'FL',
+  'IL',
+  'MA',
+  'NY',
+  'TX',
+  'WA'
+]
+
+D1 Insert Desk Lamp
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b172509b89d025ff9264a5b')
+}
+
+D1 Product count
+9
+
+D2 Change Desk Lamp price
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+D3 Add office tag
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+D4 Reduce stock
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+D4 Desk Lamp after updates
+{
+  productId: 'P120',
+  name: 'Desk Lamp',
+  category: 'Home',
+  brand: 'BrightLite',
+  price: 24.99,
+  stock: 35,
+  tags: [
+    'lighting',
+    'office'
+  ],
+  rating: 4.3,
+  onSale: false
+}
+
+D5 Delete Desk Lamp
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+D5 Product count
+8
+
+D6 Sports free shipping
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+
+D7 Invalid negative price rejected
+{
+  code: 121,
+  message: 'Document failed validation'
+}
+
+E1 Electronics count
+3
+
+E2 Rating descending
+[
+  {
+    name: 'Water Bottle',
+    rating: 4.8
+  },
+  {
+    name: 'Mechanical Keyboard',
+    rating: 4.7
+  },
+  {
+    name: 'Running Shoes',
+    rating: 4.6
+  },
+  {
+    name: 'Wireless Mouse',
+    rating: 4.5
+  },
+  {
+    name: 'USB-C Charger',
+    rating: 4.4
+  },
+  {
+    name: 'Coffee Maker',
+    rating: 4.2
+  },
+  {
+    name: 'Yoga Mat',
+    rating: 4.1
+  },
+  {
+    name: 'Blender',
+    rating: 3.9
+  }
+]
+
+E3 Three cheapest
+[
+  {
+    name: 'Water Bottle',
+    price: 12.99
+  },
+  {
+    name: 'USB-C Charger',
+    price: 15.99
+  },
+  {
+    name: 'Yoga Mat',
+    price: 19.99
+  }
+]
+
+E4 Order counts by status
+[
+  {
+    _id: 'Delivered',
+    count: 4
+  },
+  {
+    _id: 'Shipped',
+    count: 3
+  },
+  {
+    _id: 'Pending',
+    count: 2
+  },
+  {
+    _id: 'Cancelled',
+    count: 1
+  }
+]

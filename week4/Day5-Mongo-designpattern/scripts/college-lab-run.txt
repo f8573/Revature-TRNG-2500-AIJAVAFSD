@@ -1,0 +1,715 @@
+
+Setup: collections
+[
+  'courses',
+  'enrollments',
+  'students'
+]
+
+Setup: product validator
+{
+  '$jsonSchema': {
+    bsonType: 'object',
+    required: [
+      'studentId',
+      'name',
+      'email',
+      'department',
+      'year'
+    ],
+    properties: {
+      studentId: {
+        bsonType: 'string',
+        pattern: '^S[0-9]{3}$'
+      },
+      email: {
+        bsonType: 'string',
+        pattern: '@'
+      },
+      department: {
+        enum: [
+          'CSE',
+          'ECE',
+          'MECH',
+          'IT',
+          'CIVIL'
+        ]
+      },
+      year: {
+        bsonType: 'number',
+        minimum: 1,
+        maximum: 4
+      },
+      gpa: {
+        bsonType: 'number',
+        minimum: 0,
+        maximum: 10
+      }
+    }
+  }
+}
+
+Setup: invalid year rejected
+{
+  code: 121,
+  message: 'Document failed validation'
+}
+
+Read: all student IDs
+[
+  'S101',
+  'S102',
+  'S103',
+  'S104',
+  'S105',
+  'S106',
+  'S107',
+  'S108'
+]
+
+Read: S103
+{
+  studentId: 'S103',
+  name: {
+    first: 'Rohan',
+    last: 'Iyer'
+  },
+  email: 'rohan@college.edu',
+  age: 21,
+  department: 'CSE',
+  year: 4,
+  gpa: 9.2,
+  skills: [
+    'Java',
+    'Spring',
+    'MongoDB'
+  ],
+  address: {
+    city: 'Chennai',
+    state: 'Tamil Nadu'
+  },
+  scholarship: true
+}
+
+Read: IT students
+[
+  'S106',
+  'S108'
+]
+
+Read: students in Bengaluru
+[
+  'S101',
+  'S107'
+]
+
+Create S109
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2060189b3ac9d69fdd5fdd')
+}
+
+Set phone
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Increment GPA
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Push skill
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Add duplicate skill with addToSet
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+
+Unset phone
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Rename nested address field
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Set all current students active
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 9,
+  modifiedCount: 9,
+  upsertedCount: 0
+}
+
+Upsert CV101
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b20601841d4ed7e6039431a'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+
+Create temporary S109 enrollment
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2060189b3ac9d69fdd5fde')
+}
+
+Delete S109
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+Delete S109 enrollments
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+Delete CV101
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+Check counts after cleanup
+{
+  students: 8,
+  courses: 6,
+  enrollments: 12
+}
+
+Comparison eq CSE
+[
+  'S101',
+  'S103',
+  'S105'
+]
+
+Comparison ne CSE
+[
+  'S102',
+  'S104',
+  'S106',
+  'S107',
+  'S108'
+]
+
+Comparison gpa gt 8.5
+[
+  'S101',
+  'S103',
+  'S108'
+]
+
+Comparison age gte 20
+[
+  'S101',
+  'S103',
+  'S106',
+  'S107'
+]
+
+Comparison gpa lt 7
+[
+  'S104',
+  'S105'
+]
+
+Comparison year lte 1
+[
+  'S104',
+  'S108'
+]
+
+Comparison department in IT/ECE
+[
+  'S102',
+  'S106',
+  'S107',
+  'S108'
+]
+
+Comparison address city nin Bengaluru/Mumbai
+[
+  'S102',
+  'S103',
+  'S104',
+  'S105',
+  'S106'
+]
+
+Logical and CSE GPA >= 8
+[
+  'S101',
+  'S103'
+]
+
+Logical or year 1 or GPA > 9
+[
+  'S103',
+  'S104',
+  'S108'
+]
+
+Logical not GPA >= 7
+[
+  'S104',
+  'S105'
+]
+
+Logical nor CSE or scholarship true
+[
+  'S102',
+  'S104',
+  'S107'
+]
+
+Element scholarship missing
+[
+  'S104'
+]
+
+Element numeric GPA
+[
+  'S101',
+  'S102',
+  'S103',
+  'S104',
+  'S105',
+  'S106',
+  'S107',
+  'S108'
+]
+
+Array has Python
+[
+  'S101',
+  'S105',
+  'S108'
+]
+
+Array has Java and MongoDB
+[
+  'S101',
+  'S103'
+]
+
+Array with exactly one skill
+[
+  'S104',
+  'S105'
+]
+
+Array element begins J
+[
+  'S101',
+  'S103',
+  'S106'
+]
+
+Regex last name begins r
+[
+  'S106',
+  'S107'
+]
+
+Projection all names and GPA
+[
+  {
+    studentId: 'S101',
+    name: {
+      first: 'Aarav'
+    },
+    gpa: 8.7
+  },
+  {
+    studentId: 'S102',
+    name: {
+      first: 'Diya'
+    },
+    gpa: 7.9
+  },
+  {
+    studentId: 'S103',
+    name: {
+      first: 'Rohan'
+    },
+    gpa: 9.2
+  },
+  {
+    studentId: 'S104',
+    name: {
+      first: 'Meera'
+    },
+    gpa: 6.8
+  },
+  {
+    studentId: 'S105',
+    name: {
+      first: 'Kabir'
+    },
+    gpa: 5.9
+  },
+  {
+    studentId: 'S106',
+    name: {
+      first: 'Ananya'
+    },
+    gpa: 8.1
+  },
+  {
+    studentId: 'S107',
+    name: {
+      first: 'Vikram'
+    },
+    gpa: 7.2
+  },
+  {
+    studentId: 'S108',
+    name: {
+      first: 'Sara'
+    },
+    gpa: 9.5
+  }
+]
+
+Top 3 GPA
+[
+  {
+    studentId: 'S108',
+    gpa: 9.5
+  },
+  {
+    studentId: 'S103',
+    gpa: 9.2
+  },
+  {
+    studentId: 'S101',
+    gpa: 8.7
+  }
+]
+
+Second page, three rows
+[
+  'S104',
+  'S105',
+  'S106'
+]
+
+Fourth-year count
+2
+
+Distinct departments
+[
+  'CSE',
+  'ECE',
+  'IT',
+  'MECH'
+]
+
+Unique studentId index
+studentId_1
+
+Department/GPA compound index
+department_1_gpa_-1
+
+Indexes
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'studentId_1',
+    key: {
+      studentId: 1
+    },
+    unique: true
+  },
+  {
+    name: 'department_1_gpa_-1',
+    key: {
+      department: 1,
+      gpa: -1
+    },
+    unique: false
+  }
+]
+
+Indexed CSE plan
+{
+  executionSuccess: true,
+  nReturned: 3,
+  executionTimeMillis: 0,
+  executionTimeMicros: 934,
+  totalKeysExamined: 3,
+  totalDocsExamined: 3,
+  executionStages: {
+    isCached: false,
+    stage: 'FETCH',
+    nReturned: 3,
+    executionTimeMillisEstimate: 0,
+    works: 4,
+    advanced: 3,
+    needTime: 0,
+    needYield: 0,
+    saveState: 0,
+    restoreState: 0,
+    isEOF: 1,
+    nss: 'college.students',
+    docsExamined: 3,
+    alreadyHasObj: 0,
+    inputStage: {
+      stage: 'IXSCAN',
+      nReturned: 3,
+      executionTimeMillisEstimate: 0,
+      works: 4,
+      advanced: 3,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'college.students',
+      keyPattern: {
+        department: 1,
+        gpa: -1
+      },
+      indexName: 'department_1_gpa_-1',
+      isMultiKey: false,
+      multiKeyPaths: {
+        department: [],
+        gpa: []
+      },
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: {
+        department: [
+          '["CSE", "CSE"]'
+        ],
+        gpa: [
+          '[MaxKey, MinKey]'
+        ]
+      },
+      keysExamined: 3,
+      seeks: 1,
+      dupsTested: 0,
+      dupsDropped: 0,
+      peakTrackedMemBytes: 0
+    }
+  }
+}
+
+Duplicate key rejected
+{
+  code: 11000,
+  codeName: undefined
+}
+
+Average GPA by department
+[
+  {
+    students: 2,
+    department: 'IT',
+    avgGpa: 8.8
+  },
+  {
+    students: 3,
+    department: 'CSE',
+    avgGpa: 7.93
+  },
+  {
+    students: 2,
+    department: 'ECE',
+    avgGpa: 7.55
+  },
+  {
+    students: 1,
+    department: 'MECH',
+    avgGpa: 6.8
+  }
+]
+
+Average marks by course
+[
+  {
+    enrolled: 2,
+    course: 'Web Technologies',
+    avgMarks: 92.5
+  },
+  {
+    enrolled: 2,
+    course: 'Database Systems',
+    avgMarks: 91
+  },
+  {
+    enrolled: 2,
+    course: 'Digital Electronics',
+    avgMarks: 76.5
+  },
+  {
+    enrolled: 3,
+    course: 'Engineering Mathematics',
+    avgMarks: 74.3
+  },
+  {
+    enrolled: 2,
+    course: 'Data Structures',
+    avgMarks: 67
+  },
+  {
+    enrolled: 1,
+    course: 'Engineering Mechanics',
+    avgMarks: 67
+  }
+]
+
+S101 transcript
+[
+  {
+    courseCode: 'CS301',
+    marks: 88,
+    grade: 'A',
+    title: 'Database Systems',
+    credits: 4
+  },
+  {
+    courseCode: 'MA101',
+    marks: 76,
+    grade: 'B',
+    title: 'Engineering Mathematics',
+    credits: 4
+  }
+]
+
+Practice year 2/3 and GPA >= 8
+[
+  'S101',
+  'S106'
+]
+
+Practice no scholarship
+[
+  'S102',
+  'S104',
+  'S105',
+  'S107'
+]
+
+Practice CSE MongoDB skill
+[
+  'S101',
+  'S103'
+]
+
+Practice top two IT students
+[
+  {
+    name: {
+      first: 'Sara'
+    },
+    gpa: 9.5
+  },
+  {
+    name: {
+      first: 'Ananya'
+    },
+    gpa: 8.1
+  }
+]
+
+Practice enrollments below 60
+2
+
+Practice mark ECE lab
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+
+Practice courses with four credits
+[
+  {
+    courseCode: 'CS201',
+    title: 'Data Structures'
+  },
+  {
+    courseCode: 'CS301',
+    title: 'Database Systems'
+  },
+  {
+    courseCode: 'MA101',
+    title: 'Engineering Mathematics'
+  }
+]
+
+Practice grade counts
+[
+  {
+    _id: 'A',
+    count: 4
+  },
+  {
+    _id: 'A+',
+    count: 3
+  },
+  {
+    _id: 'B',
+    count: 2
+  },
+  {
+    _id: 'C',
+    count: 1
+  },
+  {
+    _id: 'D',
+    count: 1
+  },
+  {
+    _id: 'F',
+    count: 1
+  }
+]

@@ -1,0 +1,25 @@
+MySQL version: 8.4.13
+Fixture rows: 100000
+
+D1 equality search without lastname index
+trial 1: 50 ms, rows=1
+trial 2: 47 ms, rows=1
+trial 3: 44 ms, rows=1
+trial 4: 43 ms, rows=1
+trial 5: 43 ms, rows=1
+mean: 45 ms
+
+D1 equality search with lastname index
+trial 1: 18 ms, rows=1
+trial 2: 18 ms, rows=1
+trial 3: 17 ms, rows=1
+trial 4: 17 ms, rows=1
+trial 5: 19 ms, rows=1
+mean: 17 ms
+D2 one connection per row: 29047 ms; rows=1000
+D2 batch, rewrite disabled: 1073 ms; rows=1000
+D2 batch, rewrite enabled: 82 ms; rows=1000
+
+D3 page 4000, 20 rows
+offset mean: 26 ms; firstId=179980; lastId=179999
+keyset mean: 12 ms; firstId=179980; lastId=179999

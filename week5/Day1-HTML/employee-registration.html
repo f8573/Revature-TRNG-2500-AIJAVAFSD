@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Registration</title>
+</head>
+<body>
+  <main>
+    <h1>Employee Registration</h1>
+    <p>Please complete the form to register a new employee.</p>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Personal Information</legend>
+        <p><label for="first-name">First Name *</label><br><input id="first-name" name="firstName" type="text" autocomplete="given-name" required></p>
+        <p><label for="last-name">Last Name *</label><br><input id="last-name" name="lastName" type="text" autocomplete="family-name" required></p>
+        <p><label for="date-of-birth">Date of Birth *</label><br><input id="date-of-birth" name="dateOfBirth" type="date" required></p>
+        <fieldset><legend>Gender *</legend><label><input type="radio" name="gender" value="male" required> Male</label> <label><input type="radio" name="gender" value="female"> Female</label> <label><input type="radio" name="gender" value="other"> Other</label></fieldset>
+      </fieldset>
+      <fieldset>
+        <legend>Contact Information</legend>
+        <p><label for="email">Email Address *</label><br><input id="email" name="email" type="email" autocomplete="email" required></p>
+        <p><label for="mobile">Mobile Number *</label><br><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit number" autocomplete="tel-national" required></p>
+        <p><label for="address">Address</label><br><textarea id="address" name="address" rows="3" cols="40" autocomplete="street-address"></textarea></p>
+        <p><label for="city">City</label><br><input id="city" name="city" type="text" autocomplete="address-level2"></p>
+        <p><label for="postal-code">Postal Code</label><br><input id="postal-code" name="postalCode" type="text" inputmode="numeric" pattern="[0-9]{6}" placeholder="6-digit PIN" autocomplete="postal-code"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Employment Information</legend>
+        <p><label for="employee-id">Employee ID *</label><br><input id="employee-id" name="employeeId" type="text" required></p>
+        <p><label for="department">Department *</label><br><select id="department" name="department" required><option value="">-- Select Department --</option><option>Engineering</option><option>Human Resources</option><option>Quality Assurance</option><option>Cloud Operations</option><option>Finance</option></select></p>
+        <p><label for="designation">Designation *</label><br><input id="designation" name="designation" type="text" required></p>
+        <p><label for="joining-date">Date of Joining *</label><br><input id="joining-date" name="joiningDate" type="date" required></p>
+        <p><label for="salary">Annual Salary (₹)</label><br><input id="salary" name="annualSalary" type="number" min="0" step="1000"></p>
+        <p><label for="employment-type">Employment Type *</label><br><select id="employment-type" name="employmentType" required><option value="">-- Select Type --</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Intern</option></select></p>
+      </fieldset>
+      <fieldset>
+        <legend>Additional Details</legend>
+        <p><label for="photo">Upload Employee Photo</label><br><input id="photo" name="photo" type="file" accept="image/*"><br><small>Choose an image file.</small></p>
+        <p><label for="id-colour">Preferred ID Card Colour</label><br><input id="id-colour" name="idColour" type="color" value="#0000ff"></p>
+        <p><label for="experience">Years of Experience: 2</label><br><input id="experience" name="experience" type="range" min="0" max="30" value="2"></p>
+        <fieldset><legend>Skills</legend><label><input type="checkbox" name="skills" value="Java"> Java</label> <label><input type="checkbox" name="skills" value="Python"> Python</label> <label><input type="checkbox" name="skills" value="React"> React</label> <label><input type="checkbox" name="skills" value="SQL"> SQL</label> <label><input type="checkbox" name="skills" value="Cloud"> Cloud</label></fieldset>
+      </fieldset>
+      <p><label><input type="checkbox" name="confirmation" required> I confirm that the information provided is correct. *</label></p>
+      <button type="reset">Clear Form</button>
+      <button type="submit">Register Employee</button>
+    </form>
+  </main>
+</body>
+</html>
