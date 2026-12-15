@@ -1,0 +1,17 @@
+{
+  "restaurants": [
+    { "id": 1, "name": "Spice Garden", "cuisine": "Indian", "rating": 4.8, "description": "Slow cooked classics and fresh tandoor favorites." },
+    { "id": 2, "name": "Basil & Stone", "cuisine": "Italian", "rating": 4.6, "description": "Wood fired pizza and comforting pasta." },
+    { "id": 3, "name": "Green Bowl", "cuisine": "Healthy", "rating": 4.5, "description": "Bright bowls made with seasonal vegetables." }
+  ],
+  "dishes": [
+    { "id": 1, "restaurantId": 1, "name": "Paneer Tikka", "description": "Chargrilled paneer with peppers and warming spices.", "category": "Starter", "price": 12.5, "vegetarian": true },
+    { "id": 2, "restaurantId": 1, "name": "Chicken Biryani", "description": "Fragrant basmati rice layered with spiced chicken.", "category": "Main", "price": 18, "vegetarian": false },
+    { "id": 3, "restaurantId": 2, "name": "Margherita Pizza", "description": "Tomato, mozzarella and basil on a crisp crust.", "category": "Main", "price": 16, "vegetarian": true },
+    { "id": 4, "restaurantId": 2, "name": "Tiramisu", "description": "Coffee soaked layers with mascarpone.", "category": "Dessert", "price": 8.5, "vegetarian": true },
+    { "id": 5, "restaurantId": 3, "name": "Harvest Bowl", "description": "Roasted vegetables, grains and herb dressing.", "category": "Main", "price": 14, "vegetarian": true }
+  ],
+  "users": [
+    { "id": 1, "name": "Demo Diner", "email": "demo@example.com", "password": "demo1234" }
+  ]
+}
