@@ -70,6 +70,7 @@ The console and `BankingOperations` apply the same customer-field validation. Da
 ## Presentation materials
 
 - [Live demo guide](DEMO_GUIDE.md)
+- [PowerPoint presentation](Banking-Management-System-Presentation.pptx)
 - [UML class diagram](Banking-System-UML.svg)
 - [PlantUML source](Banking-System-UML.puml)
 
