@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 6: User Directory</title>
+  <style>
+    body { font: 16px Arial, sans-serif; margin: 2rem; color: #18324b; }
+    button { padding: .6rem 1rem; cursor: pointer; }
+    #result { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .user-card { border: 1px solid #ccd7e0; border-radius: 8px; padding: 1rem; }
+  </style>
+  <script defer src="task6.js"></script>
+</head>
+<body>
+  <main>
+    <h1>User Directory</h1>
+    <button id="loadUsers" type="button">Load Users</button>
+    <div id="result" aria-live="polite"></div>
+  </main>
+</body>
+</html>

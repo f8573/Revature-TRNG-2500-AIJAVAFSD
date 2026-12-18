@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 9: Async Post Requests</title>
+  <style>
+    body { font: 16px Arial, sans-serif; margin: 2rem; color: #18324b; }
+    section { margin: 1.5rem 0; }
+    button, input { margin-right: .5rem; padding: .5rem; }
+    #postResult, #sequenceResult { margin-top: .75rem; padding: .75rem; border: 1px solid #ccd7e0; }
+  </style>
+  <script defer src="task9.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Async Post Requests</h1>
+    <section>
+      <h2>Load one post</h2>
+      <label for="postId">Post ID</label>
+      <input id="postId" type="number" min="1" value="1">
+      <button id="loadPost" type="button">Load Post</button>
+      <p id="loading" aria-live="polite"></p>
+      <div id="postResult" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>Load posts in sequence</h2>
+      <button id="loadFirstThree" type="button">Load Posts 1–3</button>
+      <div id="sequenceResult" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

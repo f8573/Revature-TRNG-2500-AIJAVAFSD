@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 10: User Dashboard</title>
+  <style>
+    body { font: 16px Arial, sans-serif; margin: 2rem; color: #18324b; }
+    button, input { margin-right: .5rem; padding: .5rem; }
+    #result { margin-top: 1rem; padding: 1rem; border: 1px solid #ccd7e0; }
+  </style>
+  <script defer src="task10.js"></script>
+</head>
+<body>
+  <main>
+    <h1>User Dashboard</h1>
+    <label for="userId">User ID (1–10)</label>
+    <input id="userId" type="number" min="1" max="10" value="1">
+    <button id="showDashboard" type="button">Show Dashboard</button>
+    <section id="result" aria-live="polite"></section>
+  </main>
+</body>
+</html>
