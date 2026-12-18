@@ -3,36 +3,25 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$projectRoot = $PSScriptRoot
-$classesDirectory = Join-Path $projectRoot 'target\classes'
-$driverCandidates = @()
-
-if ($env:BANKING_JDBC_JAR) {
-    $driverCandidates += $env:BANKING_JDBC_JAR
-}
-$driverCandidates += Join-Path $projectRoot 'lib\mysql-connector-j-26.10.0.jar'
-$driverCandidates += Join-Path $projectRoot '..\week4\Day4-JDBC\Solutions\lib\mysql-connector-j-26.10.0.jar'
-$driverJar = $driverCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-
-if (-not $driverJar) {
-    throw 'MySQL Connector/J was not found. Set BANKING_JDBC_JAR or install dependencies with Maven.'
+if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) {
+    throw 'Apache Maven is required. Install Maven and make sure mvn is available in PATH.'
 }
 
-New-Item -ItemType Directory -Force -Path $classesDirectory | Out-Null
-$sources = Get-ChildItem -Path (Join-Path $projectRoot 'src\main\java') -Filter '*.java' -Recurse |
-    Select-Object -ExpandProperty FullName
+Push-Location $PSScriptRoot
+try {
+    mvn compile
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Compilation failed.'
+    }
 
-if (-not $sources) {
-    throw 'No Java source files were found under src\main\java.'
+    Write-Host 'Compilation succeeded.'
+    if (-not $CompileOnly) {
+        mvn exec:java
+        if ($LASTEXITCODE -ne 0) {
+            throw 'The banking application did not start successfully.'
+        }
+    }
 }
-
-javac --release 8 -encoding UTF-8 -cp $driverJar -d $classesDirectory $sources
-if ($LASTEXITCODE -ne 0) {
-    throw 'Compilation failed.'
-}
-
-Write-Host 'Compilation succeeded.'
-if (-not $CompileOnly) {
-    $runtimeClasspath = "$classesDirectory;$driverJar"
-    java -cp $runtimeClasspath com.banking.Main
+finally {
+    Pop-Location
 }

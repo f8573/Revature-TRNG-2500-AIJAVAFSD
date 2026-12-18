@@ -1,52 +1,76 @@
 # Banking Management System
 
-Core Java 8 console application using JDBC and MySQL. It supports customer and account creation, customer lookup, deposits, withdrawals, balance checks, transfers, transaction history, and transaction totals.
+A Java 8 console application using JDBC, Maven, and MySQL. It supports customer and account creation, customer lookup, deposits, withdrawals, balance checks, transfers, transaction history, and transaction totals.
 
-The project follows the brief's simple package structure: JDBC calls are in `operations/BankingOperations.java`; there are no MVC, Spring, REST, or web layers. Savings and Current accounts use the same rules because the assignment does not define different policies. Money uses `BigDecimal`. Transfers use one database transaction and two history rows sharing a reference.
+The project keeps the assignment's direct JDBC structure. `Main` handles the menu, `BankOperations` defines the banking operations, and `BankingOperations` implements them with parameterized JDBC statements. Money uses `BigDecimal`. Transfers lock both accounts and commit or roll back the balance changes and history rows together.
 
-## 1. Start the local MySQL database
+## Requirements
 
-From this folder, start the existing local database stack:
+- JDK 8 or newer
+- Apache Maven 3.6 or newer
+- Docker Desktop with the repository's local database environment configured
+
+## Configure the database
+
+From the repository root, start the local MySQL service.
 
 ```powershell
-docker compose --env-file ..\database-labs\.env.local -f ..\database-labs\compose.yaml up -d
+docker compose --env-file .\database-labs\.env.local -f .\database-labs\compose.yaml up -d
 ```
 
-Create `banking_db` and grant the stack's local MySQL user access:
+Create the banking schema and local database grant.
 
 ```powershell
-.\database\setup-local.ps1
+.\Project1\database\setup-local.ps1
 ```
 
-This creates tables only when they do not already exist; it does not drop or reset existing data.
+Copy the example connection file and fill in the local database username and password.
 
-## 2. Configure the connection
+```powershell
+Copy-Item .\Project1\config\db.properties.example .\Project1\config\db.properties
+```
 
-Copy `config/db.properties.example` to `config/db.properties`. Keep the actual file private; `.gitignore` excludes it. Use the `MYSQL_USER` and `MYSQL_PASSWORD` values from `..\database-labs\.env.local` and the default URL shown in the example.
+The environment variables `BANKING_DB_URL`, `BANKING_DB_USER`, and `BANKING_DB_PASSWORD` override the properties file. Keep the real credentials out of Git.
 
-You can also set `BANKING_DB_URL`, `BANKING_DB_USER`, and `BANKING_DB_PASSWORD` as environment variables. Environment values override the properties file.
+## Build, run, and coverage
 
-## 3. Compile and run
+From this folder, compile the application with Maven.
 
-If `mvn` is installed, import the project using `pom.xml`; it declares MySQL Connector/J 26.10.0. Otherwise, the provided PowerShell runner compiles for Java 8 and uses the connector already downloaded for the Week 4 JDBC lab:
+```powershell
+mvn clean compile
+```
+
+Run the automated unit checks and create the JaCoCo report.
+
+```powershell
+mvn clean verify
+```
+
+The report is written to `target/site/jacoco/index.html`. The build requires 100% line and branch coverage for every production class. JDBC behavior is tested with mocked connections, so no live database is needed for the automated checks.
+
+Start the console app after the local MySQL schema and connection settings are ready.
+
+```powershell
+mvn exec:java
+```
+
+The PowerShell runner also uses Maven.
 
 ```powershell
 .\run.ps1 -CompileOnly
 .\run.ps1
 ```
 
-To use a different driver jar with the script, set `BANKING_JDBC_JAR` to its path. MySQL documents Connector/J 26.10 as compatible with MySQL 8.4+ and JRE 8+ ([compatibility table](https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html)).
+## Input checks
 
-## Menu
+Customer names are Unicode-normalized, whitespace-collapsed, length-limited, and limited to letters with common name punctuation. Email addresses are normalized and checked for valid local and domain parts. Phone numbers allow common punctuation but store only 7 to 15 digits. Numeric prompts accept digits only. Money accepts positive decimal amounts with at most two places within the database limit.
 
-1. Create customer
-2. Create Savings or Current account
-3. View customer details
-4. Deposit money
-5. Withdraw money
-6. Check account balance and details
-7. Transfer money
-8. View account transaction history and totals
-9. Exit
+The console and `BankingOperations` apply the same customer-field validation. Database reads and writes use prepared statements. Transfers update both balances and write both history rows in one database transaction.
 
-The account history labels transfers as `TRANSFER_OUT` and `TRANSFER_IN`, making the debit and credit sides clear while retaining the shared reference required by the assignment.
+## Presentation materials
+
+- [Live demo guide](DEMO_GUIDE.md)
+- [UML class diagram](Banking-System-UML.svg)
+- [PlantUML source](Banking-System-UML.puml)
+
+Savings and Current accounts share the assignment's supplied balance rules. The application is an educational, single-operator console project. It does not implement customer authentication or online banking access.

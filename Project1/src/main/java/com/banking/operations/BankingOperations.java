@@ -12,6 +12,7 @@ import com.banking.model.Customer;
 import com.banking.model.Transaction;
 import com.banking.model.TransactionType;
 import com.banking.utility.AccountNumberGenerator;
+import com.banking.utility.InputSanitizer;
 import com.banking.utility.TransactionReferenceGenerator;
 
 import java.math.BigDecimal;
@@ -27,27 +28,34 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.function.Function;
 
 /** JDBC implementation of the banking operations. SQL stays in this class for the learning project. */
 public final class BankingOperations implements BankOperations {
     private static final BigDecimal ZERO = new BigDecimal("0.00");
     private static final BigDecimal MAXIMUM_AMOUNT = new BigDecimal("9999999999.99");
+    private final ConnectionFactory connectionFactory;
+
+    public BankingOperations() {
+        this(DBConnection::getConnection);
+    }
+
+    BankingOperations(ConnectionFactory connectionFactory) {
+        this.connectionFactory = Objects.requireNonNull(connectionFactory, "Connection factory is required.");
+    }
 
     @Override
     public Customer createCustomer(String name, String email, String phone) throws SQLException, BankingException {
-        String cleanName = required(name, "Customer name", 100);
-        String cleanEmail = required(email, "Email", 100).toLowerCase(Locale.ROOT);
-        String cleanPhone = required(phone, "Phone", 15);
-        if (!cleanEmail.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new BankingException("Enter a valid email address.");
-        }
+        String cleanName = validated(name, value -> InputSanitizer.customerName(value, 100));
+        String cleanEmail = validated(email, InputSanitizer::email);
+        String cleanPhone = validated(phone, InputSanitizer::phone);
 
         String sql = "INSERT INTO customers (customer_name, email, phone) VALUES (?, ?, ?)";
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionFactory.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, cleanName);
             statement.setString(2, cleanEmail);
@@ -67,16 +75,17 @@ public final class BankingOperations implements BankOperations {
     @Override
     public Optional<Customer> findCustomerById(int customerId) throws SQLException {
         String sql = "SELECT customer_id, customer_name, email, phone FROM customers WHERE customer_id = ?";
-        try (Connection connection = DBConnection.getConnection();
+        Optional<Customer> customer = Optional.empty();
+        try (Connection connection = connectionFactory.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, customerId);
             try (ResultSet result = statement.executeQuery()) {
-                if (!result.next()) {
-                    return Optional.empty();
+                if (result.next()) {
+                    customer = Optional.of(mapCustomer(result));
                 }
-                return Optional.of(mapCustomer(result));
             }
         }
+        return customer;
     }
 
     @Override
@@ -88,7 +97,7 @@ public final class BankingOperations implements BankOperations {
             throw new BankingException("Choose Savings or Current account type.");
         }
 
-        try (Connection connection = DBConnection.getConnection()) {
+        try (Connection connection = connectionFactory.openConnection()) {
             String customerName = findCustomerName(connection, customerId);
             if (customerName == null) {
                 throw new CustomerNotFoundException("Customer " + customerId + " was not found.");
@@ -96,7 +105,7 @@ public final class BankingOperations implements BankOperations {
 
             String sql = "INSERT INTO accounts (account_number, customer_id, account_type, balance, created_date) "
                     + "VALUES (?, ?, ?, ?, ?)";
-            for (int attempt = 0; attempt < 5; attempt++) {
+            for (int attempt = 0; ; attempt++) {
                 long accountNumber = AccountNumberGenerator.generate();
                 try (PreparedStatement statement = connection.prepareStatement(sql)) {
                     statement.setLong(1, accountNumber);
@@ -112,7 +121,6 @@ public final class BankingOperations implements BankOperations {
                     }
                 }
             }
-            throw new SQLException("Could not generate a unique account number.");
         }
     }
 
@@ -121,22 +129,23 @@ public final class BankingOperations implements BankOperations {
         String sql = "SELECT a.account_number, a.customer_id, c.customer_name, a.account_type, a.balance, "
                 + "a.created_date FROM accounts a JOIN customers c ON c.customer_id = a.customer_id "
                 + "WHERE a.account_number = ?";
-        try (Connection connection = DBConnection.getConnection();
+        Optional<Account> account = Optional.empty();
+        try (Connection connection = connectionFactory.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, accountNumber);
             try (ResultSet result = statement.executeQuery()) {
-                if (!result.next()) {
-                    return Optional.empty();
+                if (result.next()) {
+                    account = Optional.of(mapAccount(result));
                 }
-                return Optional.of(mapAccount(result));
             }
         }
+        return account;
     }
 
     @Override
     public BigDecimal getBalance(long accountNumber) throws SQLException, BankingException {
         String sql = "SELECT balance FROM accounts WHERE account_number = ?";
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionFactory.openConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, accountNumber);
             try (ResultSet result = statement.executeQuery()) {
@@ -208,7 +217,7 @@ public final class BankingOperations implements BankOperations {
         BigDecimal validAmount = validateAmount(amount);
         String reference = TransactionReferenceGenerator.generate("TRF");
 
-        try (Connection connection = DBConnection.getConnection()) {
+        try (Connection connection = connectionFactory.openConnection()) {
             connection.setAutoCommit(false);
             try {
                 Map<Long, BigDecimal> balances = lockTransferAccounts(connection,
@@ -250,7 +259,7 @@ public final class BankingOperations implements BankOperations {
                 + "transaction_reference, transaction_date FROM transactions "
                 + "WHERE account_number = ? ORDER BY transaction_date DESC, transaction_id DESC";
         List<Transaction> transactions = new ArrayList<>();
-        try (Connection connection = DBConnection.getConnection()) {
+        try (Connection connection = connectionFactory.openConnection()) {
             if (!accountExists(connection, accountNumber)) {
                 throw new InvalidAccountException("Account " + accountNumber + " was not found.");
             }
@@ -286,7 +295,7 @@ public final class BankingOperations implements BankOperations {
     }
 
     private void executeAccountTransaction(SqlWork work) throws SQLException, BankingException {
-        try (Connection connection = DBConnection.getConnection()) {
+        try (Connection connection = connectionFactory.openConnection()) {
             connection.setAutoCommit(false);
             try {
                 work.execute(connection);
@@ -380,15 +389,12 @@ public final class BankingOperations implements BankOperations {
                 result.getBigDecimal("balance"), createdDate.toLocalDate());
     }
 
-    private static String required(String value, String field, int maximumLength) throws BankingException {
-        if (value == null || value.trim().isEmpty()) {
-            throw new BankingException(field + " is required.");
+    private static String validated(String value, Function<String, String> sanitizer) throws BankingException {
+        try {
+            return sanitizer.apply(value);
+        } catch (IllegalArgumentException ex) {
+            throw new BankingException(ex.getMessage());
         }
-        String clean = value.trim();
-        if (clean.length() > maximumLength) {
-            throw new BankingException(field + " must not exceed " + maximumLength + " characters.");
-        }
-        return clean;
     }
 
     private static BigDecimal validateAmount(BigDecimal amount) throws BankingException {
@@ -413,6 +419,11 @@ public final class BankingOperations implements BankOperations {
         } catch (SQLException rollbackError) {
             original.addSuppressed(rollbackError);
         }
+    }
+
+    @FunctionalInterface
+    interface ConnectionFactory {
+        Connection openConnection() throws SQLException;
     }
 
     @FunctionalInterface

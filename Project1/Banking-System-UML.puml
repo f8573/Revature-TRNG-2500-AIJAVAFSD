@@ -1,0 +1,141 @@
+@startuml
+title Banking Management System
+
+skinparam backgroundColor #F7F8F5
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #315B4C
+  ArrowColor #315B4C
+}
+skinparam package {
+  BackgroundColor #EEF3EE
+  BorderColor #B5C9BB
+  FontColor #315B4C
+}
+
+package "Console Interface" {
+  class Main {
+    - operations: BankOperations
+    - input: InputUtility
+    + main(args: String[]): void
+    - run(): void
+    - createCustomer(): void
+    - deposit(): void
+    - withdraw(): void
+    - transfer(): void
+  }
+
+  class InputUtility {
+    - scanner: Scanner
+    + readRequiredText(prompt, max): String
+    + readEmail(prompt): String
+    + readPhone(prompt): String
+    + readPositiveAmount(prompt): BigDecimal
+    + readPositiveLong(prompt): long
+  }
+
+  class InputSanitizer {
+    + customerName(raw, max): String
+    + email(raw): String
+    + phone(raw): String
+    + integer(raw): int
+    + positiveLong(raw): long
+    + positiveAmount(raw): BigDecimal
+  }
+}
+
+package "Banking Operations" {
+  interface BankOperations {
+    + createCustomer(name, email, phone): Customer
+    + findCustomerById(id): Optional<Customer>
+    + createAccount(id, type): Account
+    + findAccountByNumber(number): Optional<Account>
+    + getBalance(number): BigDecimal
+    + deposit(number, amount): void
+    + withdraw(number, amount): void
+    + transfer(from, to, amount): void
+    + getTransactionHistory(number): List<Transaction>
+    + getTransactionSummary(number): Map
+  }
+
+  class BankingOperations {
+    + createCustomer(name, email, phone): Customer
+    + createAccount(id, type): Account
+    + deposit(number, amount): void
+    + withdraw(number, amount): void
+    + transfer(from, to, amount): void
+    + getTransactionHistory(number): List<Transaction>
+    + getTransactionSummary(number): Map
+  }
+}
+
+package "Persistence" {
+  class DBConnection {
+    - DEFAULT_URL: String
+    + getConnection(): Connection
+  }
+
+  database "MySQL\nbanking_db" as MySQL {
+    [customers]
+    [accounts]
+    [transactions]
+  }
+}
+
+package "Domain Model" as DomainModel {
+  class Customer {
+    - customerId: int
+    - name: String
+    - email: String
+    - phone: String
+  }
+
+  class Account {
+    - accountNumber: long
+    - customerId: int
+    - type: AccountType
+    - balance: BigDecimal
+    - createdDate: LocalDate
+  }
+
+  class Transaction {
+    - transactionId: long
+    - accountNumber: long
+    - type: TransactionType
+    - amount: BigDecimal
+    - reference: String
+    - dateTime: LocalDateTime
+  }
+
+  enum AccountType {
+    SAVINGS
+    CURRENT
+  }
+
+  enum TransactionType {
+    DEPOSIT
+    WITHDRAWAL
+    TRANSFER_IN
+    TRANSFER_OUT
+  }
+}
+
+Main *-- InputUtility
+Main --> BankOperations
+InputUtility ..> InputSanitizer
+BankingOperations ..|> BankOperations
+BankingOperations ..> InputSanitizer
+BankingOperations ..> DBConnection
+BankingOperations ..> DomainModel : uses domain records
+Customer "1" -- "0..*" Account
+Account "1" -- "0..*" Transaction
+Account --> AccountType
+Transaction --> TransactionType
+DBConnection ..> MySQL
+@enduml

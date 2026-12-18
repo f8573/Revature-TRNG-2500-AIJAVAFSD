@@ -20,25 +20,33 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Scanner;
 import java.util.Locale;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /** Console entry point for the Banking Management System. */
 public final class Main {
+    private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
     private static final DateTimeFormatter DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private final BankOperations operations;
     private final InputUtility input;
 
-    private Main(BankOperations operations, Scanner scanner) {
+    Main(BankOperations operations, Scanner scanner) {
         this.operations = operations;
         this.input = new InputUtility(scanner);
     }
 
     public static void main(String[] args) {
-        try (Connection ignored = DBConnection.getConnection()) {
+        launch(DBConnection::getConnection);
+    }
+
+    static void launch(ConnectionFactory connectionFactory) {
+        try (Connection ignored = connectionFactory.openConnection()) {
             System.out.println("Connected to the banking database.");
         } catch (SQLException ex) {
             System.err.println("Cannot connect to MySQL. Create banking_db and configure config/db.properties.");
-            System.err.println("Database details: " + ex.getMessage());
+            LOGGER.log(Level.SEVERE, "Database connection failed. SQL state {0}, vendor code {1}.",
+                    new Object[]{ex.getSQLState(), ex.getErrorCode()});
             return;
         }
 
@@ -47,7 +55,7 @@ public final class Main {
         }
     }
 
-    private void run() {
+    void run() {
         boolean running = true;
         while (running) {
             printMenu();
@@ -89,7 +97,9 @@ public final class Main {
             } catch (BankingException ex) {
                 System.out.println("Operation not completed: " + ex.getMessage());
             } catch (SQLException ex) {
-                System.out.println("Database operation failed: " + ex.getMessage());
+                System.out.println("Database operation failed. Please check the database and try again.");
+                LOGGER.log(Level.SEVERE, "Banking operation failed. SQL state {0}, vendor code {1}.",
+                        new Object[]{ex.getSQLState(), ex.getErrorCode()});
             } catch (NoSuchElementException ex) {
                 System.out.println("No more input was provided. Goodbye.");
                 running = false;
@@ -215,5 +225,10 @@ public final class Main {
 
     private static String money(BigDecimal amount) {
         return String.format(Locale.US, "%.2f", amount);
+    }
+
+    @FunctionalInterface
+    interface ConnectionFactory {
+        Connection openConnection() throws SQLException;
     }
 }

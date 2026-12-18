@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1380" viewBox="0 0 1600 1380" role="img" aria-labelledby="title description">
+  <title id="title">Banking Management System UML class diagram</title>
+  <desc id="description">A layered UML class diagram showing the console, banking operations interface and implementation, MySQL persistence, and customer, account, and transaction domain classes.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #20332d; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #60736d; }
+      .package-title { font-size: 16px; font-weight: 700; letter-spacing: 1.1px; fill: #355c4b; }
+      .class-name { font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .stereotype { font-size: 11px; font-weight: 600; fill: #6a8077; letter-spacing: 0.8px; }
+      .member { font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; fill: #40564e; }
+      .small { font-size: 12px; fill: #60736d; }
+      .label { font-size: 11px; font-weight: 600; fill: #52665e; }
+      .frame { fill: #f6f8f6; stroke: #ccdad1; stroke-width: 1.5; }
+      .card { fill: #ffffff; stroke: #8da99a; stroke-width: 1.4; }
+      .card-header { fill: #eaf2ec; }
+      .divider { stroke: #d8e2dc; stroke-width: 1; }
+      .connector { fill: none; stroke: #547767; stroke-width: 2; }
+      .dependency { fill: none; stroke: #6b8c7c; stroke-width: 2; stroke-dasharray: 7 6; }
+      .multiplicity { font-size: 12px; font-weight: 700; fill: #355c4b; }
+      .pill { fill: #edf4ef; stroke: #d0ded4; stroke-width: 1; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#547767" stroke-width="1.5" />
+    </marker>
+    <marker id="dependencyArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#6b8c7c" stroke-width="1.5" />
+    </marker>
+    <marker id="triangle" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L12,7 L1,13 Z" fill="#ffffff" stroke="#547767" stroke-width="1.4" />
+    </marker>
+    <marker id="diamond" markerWidth="14" markerHeight="14" refX="1" refY="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,7 L7,1 L13,7 L7,13 Z" fill="#547767" stroke="#547767" stroke-width="1.2" />
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1380" fill="#f4f7f4" />
+  <text class="title" x="70" y="72">Banking Management System</text>
+  <text class="subtitle" x="72" y="103">Class structure and relationships · Java console application with JDBC persistence</text>
+  <rect class="pill" x="1290" y="54" width="240" height="34" rx="17" />
+  <text class="small" x="1410" y="76" text-anchor="middle">PROJECT 1 · UML CLASS VIEW</text>
+
+  <!-- package frames -->
+  <rect class="frame" x="65" y="150" width="380" height="650" rx="16" />
+  <text class="package-title" x="92" y="187">CONSOLE INTERFACE</text>
+  <rect class="frame" x="490" y="150" width="610" height="650" rx="16" />
+  <text class="package-title" x="518" y="187">BANKING OPERATIONS</text>
+  <rect class="frame" x="1145" y="150" width="390" height="650" rx="16" />
+  <text class="package-title" x="1173" y="187">PERSISTENCE</text>
+  <rect class="frame" x="65" y="845" width="1470" height="470" rx="16" />
+  <text class="package-title" x="92" y="882">DOMAIN MODEL</text>
+
+  <!-- connectors first, so they sit behind class cards -->
+  <path class="connector" d="M420 318 H555" marker-end="url(#arrow)" />
+  <text class="label" x="487" y="304" text-anchor="middle">calls</text>
+  <path class="connector" d="M262 425 V480" marker-start="url(#diamond)" marker-end="url(#arrow)" />
+  <text class="label" x="278" y="457">owns input</text>
+  <path class="dependency" d="M262 625 V662" marker-end="url(#dependencyArrow)" />
+  <text class="label" x="280" y="648">validates</text>
+  <path class="connector" d="M790 480 V405" marker-end="url(#triangle)" />
+  <path class="dependency" d="M1030 610 H1180" marker-end="url(#dependencyArrow)" />
+  <text class="label" x="1105" y="596" text-anchor="middle">JDBC connection</text>
+  <path class="dependency" d="M1355 640 V680" marker-end="url(#dependencyArrow)" />
+  <text class="label" x="1374" y="665">reads / writes</text>
+  <path class="dependency" d="M545 692 H462 V715 H420" marker-end="url(#dependencyArrow)" />
+  <text class="label" x="480" y="680" text-anchor="middle">validates again</text>
+  <path class="dependency" d="M790 745 V824 H800 V910" marker-end="url(#dependencyArrow)" />
+  <text class="label" x="812" y="832">uses domain records</text>
+
+  <!-- console classes -->
+  <g>
+    <rect class="card" x="90" y="225" width="330" height="200" rx="10" />
+    <path class="card-header" d="M100 225 H410 Q420 225 420 235 V276 H90 V235 Q90 225 100 225 Z" />
+    <text class="stereotype" x="108" y="247">ENTRY POINT</text>
+    <text class="class-name" x="108" y="269">Main</text>
+    <line class="divider" x1="90" y1="276" x2="420" y2="276" />
+    <text class="member" x="108" y="300">- operations: BankOperations</text>
+    <text class="member" x="108" y="320">- input: InputUtility</text>
+    <line class="divider" x1="90" y1="332" x2="420" y2="332" />
+    <text class="member" x="108" y="355">+ main(args: String[]): void</text>
+    <text class="member" x="108" y="375">- run(): void</text>
+    <text class="member" x="108" y="395">- createCustomer(), transfer()</text>
+    <text class="member" x="108" y="413">- deposit(), withdraw(), history()</text>
+  </g>
+
+  <g>
+    <rect class="card" x="90" y="480" width="330" height="145" rx="10" />
+    <path class="card-header" d="M100 480 H410 Q420 480 420 490 V531 H90 V490 Q90 480 100 480 Z" />
+    <text class="class-name" x="108" y="516">InputUtility</text>
+    <line class="divider" x1="90" y1="531" x2="420" y2="531" />
+    <text class="member" x="108" y="555">- scanner: Scanner</text>
+    <line class="divider" x1="90" y1="567" x2="420" y2="567" />
+    <text class="member" x="108" y="589">+ readRequiredText(), readEmail()</text>
+    <text class="member" x="108" y="610">+ readPhone(), readPositiveAmount()</text>
+  </g>
+
+  <g>
+    <rect class="card" x="90" y="662" width="330" height="108" rx="10" />
+    <path class="card-header" d="M100 662 H410 Q420 662 420 672 V706 H90 V672 Q90 662 100 662 Z" />
+    <text class="stereotype" x="108" y="684">INPUT BOUNDARY</text>
+    <text class="class-name" x="108" y="701">InputSanitizer</text>
+    <line class="divider" x1="90" y1="706" x2="420" y2="706" />
+    <text class="member" x="108" y="729">+ customerName(), email(), phone()</text>
+    <text class="member" x="108" y="750">+ integer(), positiveLong(), amount()</text>
+  </g>
+
+  <!-- operation interface and JDBC implementation -->
+  <g>
+    <rect class="card" x="555" y="225" width="470" height="180" rx="10" />
+    <path class="card-header" d="M565 225 H1015 Q1025 225 1025 235 V277 H555 V235 Q555 225 565 225 Z" />
+    <text class="stereotype" x="575" y="248">&lt;&lt;interface&gt;&gt;</text>
+    <text class="class-name" x="575" y="270">BankOperations</text>
+    <line class="divider" x1="555" y1="277" x2="1025" y2="277" />
+    <text class="member" x="575" y="302">+ createCustomer(), createAccount()</text>
+    <text class="member" x="575" y="324">+ findCustomerById(), findAccountByNumber()</text>
+    <text class="member" x="575" y="346">+ getBalance(), deposit(), withdraw()</text>
+    <text class="member" x="575" y="368">+ transfer(), getTransactionHistory()</text>
+    <text class="member" x="575" y="390">+ getTransactionSummary()</text>
+  </g>
+
+  <g>
+    <rect class="card" x="545" y="480" width="485" height="265" rx="10" />
+    <path class="card-header" d="M555 480 H1020 Q1030 480 1030 490 V533 H545 V490 Q545 480 555 480 Z" />
+    <text class="stereotype" x="565" y="503">JDBC IMPLEMENTATION</text>
+    <text class="class-name" x="565" y="526">BankingOperations</text>
+    <line class="divider" x1="545" y1="533" x2="1030" y2="533" />
+    <text class="member" x="565" y="558">+ createCustomer(), createAccount()</text>
+    <text class="member" x="565" y="580">+ findCustomerById(), findAccountByNumber()</text>
+    <text class="member" x="565" y="602">+ deposit(), withdraw(), getBalance()</text>
+    <text class="member" x="565" y="624">+ transfer(), getTransactionHistory()</text>
+    <text class="member" x="565" y="646">+ getTransactionSummary()</text>
+    <line class="divider" x1="545" y1="662" x2="1030" y2="662" />
+    <text class="small" x="565" y="686">Prepared statements · BigDecimal · transaction rollback</text>
+    <text class="small" x="565" y="709">Validates customer fields at the service boundary</text>
+    <text class="small" x="565" y="731">Locks transfer accounts in a stable order</text>
+  </g>
+
+  <!-- persistence classes and tables -->
+  <g>
+    <rect class="card" x="1180" y="525" width="350" height="115" rx="10" />
+    <path class="card-header" d="M1190 525 H1520 Q1530 525 1530 535 V571 H1180 V535 Q1180 525 1190 525 Z" />
+    <text class="class-name" x="1200" y="557">DBConnection</text>
+    <line class="divider" x1="1180" y1="571" x2="1530" y2="571" />
+    <text class="member" x="1200" y="597">+ getConnection(): Connection</text>
+    <text class="small" x="1200" y="622">Reads local properties or environment values</text>
+  </g>
+
+  <g>
+    <rect class="card" x="1180" y="680" width="350" height="96" rx="10" />
+    <path class="card-header" d="M1190 680 H1520 Q1530 680 1530 690 V716 H1180 V690 Q1180 680 1190 680 Z" />
+    <text class="stereotype" x="1200" y="700">RELATIONAL DATABASE</text>
+    <text class="class-name" x="1200" y="713">MySQL · banking_db</text>
+    <line class="divider" x1="1180" y1="716" x2="1530" y2="716" />
+    <text class="member" x="1200" y="740">customers · accounts · transactions</text>
+    <text class="small" x="1200" y="761">DECIMAL(12,2) stores account balances</text>
+  </g>
+
+  <!-- domain entities -->
+  <g>
+    <rect class="card" x="120" y="945" width="330" height="215" rx="10" />
+    <path class="card-header" d="M130 945 H440 Q450 945 450 955 V991 H120 V955 Q120 945 130 945 Z" />
+    <text class="class-name" x="140" y="978">Customer</text>
+    <line class="divider" x1="120" y1="991" x2="450" y2="991" />
+    <text class="member" x="140" y="1016">- customerId: int</text>
+    <text class="member" x="140" y="1038">- name: String</text>
+    <text class="member" x="140" y="1060">- email: String</text>
+    <text class="member" x="140" y="1082">- phone: String</text>
+    <line class="divider" x1="120" y1="1095" x2="450" y2="1095" />
+    <text class="small" x="140" y="1120">Customer profile</text>
+    <text class="small" x="140" y="1141">Created and returned by operations</text>
+  </g>
+
+  <g>
+    <rect class="card" x="575" y="945" width="390" height="215" rx="10" />
+    <path class="card-header" d="M585 945 H955 Q965 945 965 955 V991 H575 V955 Q575 945 585 945 Z" />
+    <text class="class-name" x="595" y="978">Account</text>
+    <line class="divider" x1="575" y1="991" x2="965" y2="991" />
+    <text class="member" x="595" y="1016">- accountNumber: long</text>
+    <text class="member" x="595" y="1038">- customerId: int · customerName: String</text>
+    <text class="member" x="595" y="1060">- type: AccountType</text>
+    <text class="member" x="595" y="1082">- balance: BigDecimal</text>
+    <text class="member" x="595" y="1104">- createdDate: LocalDate</text>
+    <line class="divider" x1="575" y1="1117" x2="965" y2="1117" />
+    <text class="small" x="595" y="1141">One customer may own multiple accounts</text>
+  </g>
+
+  <g>
+    <rect class="card" x="1090" y="945" width="360" height="215" rx="10" />
+    <path class="card-header" d="M1100 945 H1440 Q1450 945 1450 955 V991 H1090 V955 Q1090 945 1100 945 Z" />
+    <text class="class-name" x="1110" y="978">Transaction</text>
+    <line class="divider" x1="1090" y1="991" x2="1450" y2="991" />
+    <text class="member" x="1110" y="1016">- transactionId: long</text>
+    <text class="member" x="1110" y="1038">- accountNumber: long</text>
+    <text class="member" x="1110" y="1060">- type: TransactionType</text>
+    <text class="member" x="1110" y="1082">- amount: BigDecimal</text>
+    <text class="member" x="1110" y="1104">- reference: String · dateTime</text>
+    <line class="divider" x1="1090" y1="1117" x2="1450" y2="1117" />
+    <text class="small" x="1110" y="1141">One account may have many transactions</text>
+  </g>
+
+  <!-- entity associations and enum links -->
+  <path class="connector" d="M450 1052 H575" />
+  <text class="multiplicity" x="458" y="1038">1</text>
+  <text class="multiplicity" x="543" y="1038">0..*</text>
+  <path class="connector" d="M965 1052 H1090" />
+  <text class="multiplicity" x="973" y="1038">1</text>
+  <text class="multiplicity" x="1052" y="1038">0..*</text>
+
+  <g>
+    <rect class="card" x="575" y="1180" width="390" height="96" rx="10" />
+    <path class="card-header" d="M585 1180 H955 Q965 1180 965 1190 V1212 H575 V1190 Q575 1180 585 1180 Z" />
+    <text class="stereotype" x="595" y="1197">&lt;&lt;enum&gt;&gt;</text>
+    <text class="class-name" x="595" y="1209">AccountType</text>
+    <line class="divider" x1="575" y1="1212" x2="965" y2="1212" />
+    <text class="member" x="595" y="1237">SAVINGS · CURRENT</text>
+  </g>
+  <g>
+    <rect class="card" x="1090" y="1180" width="360" height="104" rx="10" />
+    <path class="card-header" d="M1100 1180 H1440 Q1450 1180 1450 1190 V1212 H1090 V1190 Q1090 1180 1100 1180 Z" />
+    <text class="stereotype" x="1110" y="1197">&lt;&lt;enum&gt;&gt;</text>
+    <text class="class-name" x="1110" y="1209">TransactionType</text>
+    <line class="divider" x1="1090" y1="1212" x2="1450" y2="1212" />
+    <text class="member" x="1110" y="1237">DEPOSIT · WITHDRAWAL</text>
+    <text class="member" x="1110" y="1259">TRANSFER_IN · TRANSFER_OUT</text>
+  </g>
+  <path class="connector" d="M770 1160 V1180" marker-end="url(#arrow)" />
+  <path class="connector" d="M1270 1160 V1180" marker-end="url(#arrow)" />
+
+  <!-- compact relationship key -->
+  <line class="connector" x1="100" y1="1297" x2="146" y2="1297" />
+  <text class="small" x="158" y="1301">association</text>
+  <line class="dependency" x1="280" y1="1297" x2="326" y2="1297" marker-end="url(#dependencyArrow)" />
+  <text class="small" x="340" y="1301">dependency</text>
+  <line class="connector" x1="480" y1="1297" x2="526" y2="1297" marker-end="url(#triangle)" />
+  <text class="small" x="542" y="1301">implements</text>
+  <line class="connector" x1="650" y1="1297" x2="696" y2="1297" marker-start="url(#diamond)" />
+  <text class="small" x="710" y="1301">composition</text>
+  <text class="small" x="1500" y="1301" text-anchor="end">Project 1 · class diagram</text>
+</svg>
